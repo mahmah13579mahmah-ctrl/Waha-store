@@ -4,9 +4,9 @@
   "store": {
     "versionCode": 1,
     "versionName": "0.1.0",
-    "url": "",
-    "size": 0,
-    "sha256": ""
+    "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha-store/waha-store-0.1.0.apk",
+    "size": 51360801,
+    "sha256": "52c369aa5fdd87ebd6addc5bc66352f7c851d504f6b138cb7300e439bb779004"
   },
   "apps": [
     {
@@ -17,11 +17,33 @@
       "category": "للعائلة",
       "description": "أفلام وحلقات وألعاب مع ثمانية وحوش لطيفة، وركن للوالدين يحدد وقت اللعب ووقت النوم برمز سري.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha.png",
-      "screenshots": ["https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-1.jpg", "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-2.jpg", "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-3.jpg"],
+      "screenshots": [
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-1.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-2.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-3.jpg"
+      ],
       "versionName": "0.20.0",
       "apks": [
-        {"abis": ["arm64-v8a"], "minSdk": 24, "versionCode": 2028, "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0.apk", "size": 54065602, "sha256": "961d5488a222798dc2529884f0a7b6d23fd0ac116414324e4ed5c2175ee906f0"},
-        {"abis": ["armeabi-v7a"], "minSdk": 24, "versionCode": 1028, "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0-old-phones.apk", "size": 52242622, "sha256": "9fa7a15d3547178fc7a50d0a384fe00068c71ec96e48fb83f5a92d2744ccb4ff"}
+        {
+          "abis": [
+            "arm64-v8a"
+          ],
+          "minSdk": 24,
+          "versionCode": 2028,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0.apk",
+          "size": 54065602,
+          "sha256": "961d5488a222798dc2529884f0a7b6d23fd0ac116414324e4ed5c2175ee906f0"
+        },
+        {
+          "abis": [
+            "armeabi-v7a"
+          ],
+          "minSdk": 24,
+          "versionCode": 1028,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0-old-phones.apk",
+          "size": 52242622,
+          "sha256": "9fa7a15d3547178fc7a50d0a384fe00068c71ec96e48fb83f5a92d2744ccb4ff"
+        }
       ]
     },
     {
@@ -35,7 +57,14 @@
       "screenshots": [],
       "versionName": "2.0",
       "apks": [
-        {"abis": [], "minSdk": 24, "versionCode": 2, "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.0.apk", "size": 10479429, "sha256": "90f958a8763800260f3297ca58d18c822a4dcec8571e6248d72543be8733db97"}
+        {
+          "abis": [],
+          "minSdk": 24,
+          "versionCode": 2,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.0.apk",
+          "size": 10479429,
+          "sha256": "90f958a8763800260f3297ca58d18c822a4dcec8571e6248d72543be8733db97"
+        }
       ]
     }
   ]
