@@ -1,3 +1,8 @@
 # واحة ستور — Waha Store
 
-متجر تطبيقات واحة ستوديو: واحة، بغبغ، وما يأتي لاحقًا.
+متجر تطبيقات **واحة ستوديو**. هنا ملفات التطبيقات وقائمة المتجر.
+
+| التطبيق | الإصدار | الملف |
+|---|---|---|
+| واحة | 0.20.0 | [للهواتف الحديثة (arm64)](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0.apk) · [للهواتف القديمة (32-bit)](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0-old-phones.apk) |
+| بغبغ | 2.0 | [تحميل](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.0.apk) |
