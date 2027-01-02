@@ -58,6 +58,7 @@ h1{{margin:0;font-size:28px;line-height:1.2}}
 h2{{font-size:20px;margin:26px 0 8px}}
 .shots{{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}}
 .shots img{{height:360px;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start}}
+.shots img.wide{{height:auto;width:min(86vw,520px)}}
 .steps{{padding-inline-start:20px;margin:0}}
 .store{{display:flex;gap:12px;align-items:center;margin-top:26px;padding:16px;border:2px dashed var(--line);border-radius:20px}}
 .store img{{width:52px;height:52px;border-radius:14px}}
@@ -112,8 +113,9 @@ for a in cat['apps']:
     if others:
         alt = f'<a class="alt" href="{E(others[0]["url"])}">جوالك قديم؟ حمّل النسخة الخاصة بالجوالات القديمة</a>'
     shots = ''
-    if a.get('screenshots'):
-        imgs = ''.join(f'<img src="{E(s)}" alt="صورة من {E(a["name"])}" loading="lazy">' for s in a['screenshots'])
+    if a.get('screenshots') or a.get('screenshotsWide'):
+        imgs = ''.join(f'<img src="{E(s)}" alt="صورة من {E(a["name"])}" loading="lazy">' for s in a.get('screenshots', []))
+        imgs += ''.join(f'<img class="wide" src="{E(s)}" alt="صورة من {E(a["name"])}" loading="lazy">' for s in a.get('screenshotsWide', []))
         shots = f'<h2>صور من التطبيق</h2><div class="shots">{imgs}</div>'
     minsdk = min(p.get('minSdk', 24) for p in apks)
     minos = ('من الإصدار ' + SDK.get(minsdk, '7') + ' فما فوق').translate(AR)
