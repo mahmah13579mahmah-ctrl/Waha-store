@@ -1,17 +1,18 @@
 name: Build Waha Store
 
-# Builds the store APK whenever the store's code changes, then puts the APK in
-# apps/waha-store/ and updates the "store" entry in catalog.json.
+# Builds the store APK whenever the store's code changes.
+# On main: puts the APK in apps/waha-store/ and updates the "store" entry in catalog.json.
+# On a store-* branch: a test build only, pushed to the test-builds branch (not published).
 on:
   push:
-    branches: [main]
+    branches: [main, 'store-*']
     paths: ['store/**', '.github/workflows/build-store.yml']
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-store
+  group: build-store-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -42,6 +43,8 @@ jobs:
       - name: Create test signing key
         if: steps.key.outputs.cache-hit != 'true'
         run: |
+          # A test build must use the same key as the published store, or it won't update.
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "Signing key not found in cache"; exit 1; fi
           mkdir -p ~/.android
           keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android \
             -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 \
@@ -55,7 +58,23 @@ jobs:
           flutter test --exclude-tags golden 2>&1 | tee ../build.log
           flutter build apk --release 2>&1 | tee -a ../build.log
 
+      - name: Push test build
+        if: github.ref != 'refs/heads/main'
+        run: |
+          VN=$(grep -E '^version:' store/pubspec.yaml | sed -E 's/version: *([^+]+)\+([0-9]+)/\1/')
+          cp store/build/app/outputs/flutter-apk/app-release.apk /tmp/waha-store-test-$VN.apk
+          git config user.name "waha-store-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin test-builds || true
+          git checkout -B test-builds
+          git rm -rq --cached . >/dev/null
+          cp /tmp/waha-store-test-$VN.apk .
+          git add waha-store-test-$VN.apk
+          git commit -m "Test build $VN from ${GITHUB_SHA::7}"
+          git push -f origin test-builds
+
       - name: Publish APK and update catalog
+        if: github.ref == 'refs/heads/main'
         run: |
           VN=$(grep -E '^version:' store/pubspec.yaml | sed -E 's/version: *([^+]+)\+([0-9]+)/\1/')
           VC=$(grep -E '^version:' store/pubspec.yaml | sed -E 's/version: *([^+]+)\+([0-9]+)/\2/')
