@@ -49,7 +49,8 @@
           "size": 49028112,
           "sha256": "b2a9c6b43403b0896f8140ddeb2150e209ae18dd9fcad9f92f2af3b514399724"
         }
-      ]
+      ],
+      "page": "https://mahmah13579mahmah-ctrl.github.io/Waha-store/"
     },
     {
       "id": "baghbagh",
@@ -59,7 +60,11 @@
       "category": "ألعاب",
       "description": "ببغاء من كرتون يكرّر كل ما تفعله. حرّر أصدقاءه من أقفاص المقص.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/baghbagh.png",
-      "screenshots": [],
+      "screenshots": [
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/baghbagh-1.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/baghbagh-2.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/baghbagh-3.jpg"
+      ],
       "versionName": "2.1",
       "apks": [
         {
@@ -80,7 +85,13 @@
       "category": "مسابقات عائلية",
       "description": "لعبة للعائلة والأصدقاء من ٣ إلى ١٠ لاعبين. يمرّ الجوال على الجميع، وكل لاعب يرى الكلمة السرية إلا لاعبًا واحدًا هو الكذّاب. اسألوا بعضكم عن الكلمة دون أن تفضحوها، ثم صوّتوا لتكشفوه. تعمل دون إنترنت، ولا تجمع أي بيانات.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab.png",
-      "screenshots": [],
+      "screenshots": [
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab-1.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab-2.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab-3.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab-4.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab-5.jpg"
+      ],
       "versionName": "1.0.0",
       "apks": [
         {

@@ -27,6 +27,9 @@ class Native {
 
   static Future<bool> openApp(String pkg) async => await _ch.invokeMethod<bool>('openApp', {'package': pkg}) ?? false;
 
+  static Future<void> share(String text, {String title = 'مشاركة'}) =>
+      _ch.invokeMethod('share', {'text': text, 'title': title});
+
   static Future<String> sha256(String path) async => await _ch.invokeMethod<String>('sha256', {'path': path}) ?? '';
 }
 

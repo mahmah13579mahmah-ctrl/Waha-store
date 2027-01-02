@@ -45,6 +45,9 @@ class AppEntry {
   final List<ApkFile> apks;
   final bool comingSoon;
 
+  /// صفحة التطبيق على الموقع، وهي الرابط الذي يُشارك.
+  final String page;
+
   const AppEntry({
     required this.id,
     required this.package,
@@ -57,7 +60,10 @@ class AppEntry {
     required this.versionName,
     required this.apks,
     required this.comingSoon,
+    this.page = '',
   });
+
+  String get shareUrl => page.isNotEmpty ? page : '$siteUrl/app/$id/';
 
   factory AppEntry.fromJson(Map<String, dynamic> j) => AppEntry(
     id: j['id'] as String,
@@ -71,6 +77,7 @@ class AppEntry {
     versionName: j['versionName'] as String? ?? '',
     apks: [for (final a in (j['apks'] as List? ?? const [])) ApkFile.fromJson(Map<String, dynamic>.from(a as Map))],
     comingSoon: j['comingSoon'] as bool? ?? false,
+    page: j['page'] as String? ?? '',
   );
 
   /// يختار ملف APK المناسب للجوال: حسب نوع المعالج وإصدار أندرويد.

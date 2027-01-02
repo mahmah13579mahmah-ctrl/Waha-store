@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../brand.dart';
 import '../catalog.dart';
+import '../native.dart';
 import '../widgets.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -99,17 +101,33 @@ class DetailScreen extends StatelessWidget {
                       ],
                     ),
                   ],
+                  const SizedBox(height: 12),
+                  _ShareRow(app),
                   if (app.screenshots.isNotEmpty) ...[
                     const SizedBox(height: 22),
+                    const Text('صور من التطبيق', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 10),
                     SizedBox(
-                      height: 300,
+                      height: 340,
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: app.screenshots.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 10),
-                        itemBuilder: (_, i) => ClipRRect(
-                          borderRadius: BorderRadius.circular(18),
-                          child: NetImg(app.screenshots[i], width: 144, height: 300),
+                        separatorBuilder: (_, _) => const SizedBox(width: 12),
+                        itemBuilder: (context, i) => GestureDetector(
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(builder: (_) => _Gallery(app.screenshots, i)),
+                          ),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: B.line),
+                              boxShadow: const [BoxShadow(color: Color(0x1A0B5F6B), blurRadius: 10, offset: Offset(0, 4))],
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(19),
+                              child: NetImg(app.screenshots[i], width: 156, height: 338),
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -137,4 +155,88 @@ class DetailScreen extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _ShareRow extends StatelessWidget {
+  final AppEntry app;
+  const _ShareRow(this.app);
+
+  @override
+  Widget build(BuildContext context) {
+    final url = app.shareUrl;
+    Widget btn(IconData icon, String label, VoidCallback onTap) => Expanded(
+      child: OutlinedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, size: 20),
+        label: Text(label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: B.deep,
+          side: const BorderSide(color: B.line, width: 1.5),
+          backgroundColor: Colors.white,
+          minimumSize: const Size.fromHeight(48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+      ),
+    );
+    return Row(
+      children: [
+        btn(Icons.share_rounded, 'مشاركة', () {
+          Native.share('«${app.name}» من واحة ستوديو: ${app.tagline}\n$url', title: 'شارك ${app.name}');
+        }),
+        const SizedBox(width: 10),
+        btn(Icons.link_rounded, 'نسخ الرابط', () async {
+          await Clipboard.setData(ClipboardData(text: url));
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('نسختُ رابط التطبيق، ألصقه لمن تريد')),
+          );
+        }),
+      ],
+    );
+  }
+}
+
+class _Gallery extends StatefulWidget {
+  final List<String> images;
+  final int start;
+  const _Gallery(this.images, this.start);
+
+  @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  late final _pc = PageController(initialPage: widget.start);
+  late int _i = widget.start;
+
+  @override
+  void dispose() {
+    _pc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF071E22),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.white,
+        title: Text('${ar(_i + 1)} من ${ar(widget.images.length)}', style: const TextStyle(fontSize: 16)),
+      ),
+      body: PageView.builder(
+        controller: _pc,
+        itemCount: widget.images.length,
+        onPageChanged: (i) => setState(() => _i = i),
+        itemBuilder: (_, i) => InteractiveViewer(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+              child: ClipRRect(borderRadius: BorderRadius.circular(18), child: NetImg(widget.images[i], fit: BoxFit.contain)),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

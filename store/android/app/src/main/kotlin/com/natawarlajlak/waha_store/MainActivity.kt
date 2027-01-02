@@ -58,6 +58,14 @@ class MainActivity : FlutterActivity() {
                             startActivity(i)
                             result.success(true)
                         }
+                        "share" -> {
+                            val send = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_TEXT, call.argument<String>("text"))
+                            }
+                            startActivity(Intent.createChooser(send, call.argument<String>("title")))
+                            result.success(true)
+                        }
                         "openApp" -> {
                             val launch = packageManager.getLaunchIntentForPackage(call.argument<String>("package")!!)
                             if (launch != null) startActivity(launch)

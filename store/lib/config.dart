@@ -3,4 +3,7 @@
 const catalogUrl = 'https://raw.githubusercontent.com/mahmah13579mahmah-ctrl/Waha-store/main/catalog.json';
 
 /// يظهر في صفحة «عن المتجر». غيّره مع version في pubspec.yaml.
-const storeVersionName = '0.2.0';
+const storeVersionName = '0.3.0';
+
+/// موقع واحة على GitHub Pages، وفيه صفحة لكل تطبيق في app/<id>/.
+const siteUrl = 'https://mahmah13579mahmah-ctrl.github.io/Waha-store';
