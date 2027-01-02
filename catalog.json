@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "store": {
     "versionCode": 1,
     "versionName": "0.1.0",
@@ -22,27 +22,27 @@
         "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-2.jpg",
         "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha-3.jpg"
       ],
-      "versionName": "0.20.0",
+      "versionName": "0.21.0",
       "apks": [
         {
           "abis": [
             "arm64-v8a"
           ],
           "minSdk": 24,
-          "versionCode": 2028,
-          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0.apk",
-          "size": 54065602,
-          "sha256": "961d5488a222798dc2529884f0a7b6d23fd0ac116414324e4ed5c2175ee906f0"
+          "versionCode": 2029,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.21.0.apk",
+          "size": 50850824,
+          "sha256": "b3d3f3b394b73f65b0ad70de61dda57f0a7124b1b801b39d2fa5d8d08cb55133"
         },
         {
           "abis": [
             "armeabi-v7a"
           ],
           "minSdk": 24,
-          "versionCode": 1028,
-          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.20.0-old-phones.apk",
-          "size": 52242622,
-          "sha256": "9fa7a15d3547178fc7a50d0a384fe00068c71ec96e48fb83f5a92d2744ccb4ff"
+          "versionCode": 1029,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/waha/waha-0.21.0-old-phones.apk",
+          "size": 49028112,
+          "sha256": "b2a9c6b43403b0896f8140ddeb2150e209ae18dd9fcad9f92f2af3b514399724"
         }
       ]
     },
