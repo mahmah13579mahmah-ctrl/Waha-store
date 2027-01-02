@@ -33,6 +33,7 @@ jobs:
           ls -l /tmp/apks
 
       - name: Run on emulator
+        timeout-minutes: 14
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 31

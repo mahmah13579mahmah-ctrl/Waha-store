@@ -12,21 +12,23 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global sysui_demo_allowed 1
 demo enter; demo clock -e hhmm 1000; demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4; demo network -e mobile hide; demo notifications -e visible false
-adb install -r /tmp/apks/qafila.apk 2>&1 | tail -1
+echo install-start >> out/progress.txt
+timeout 240 adb install -r /tmp/apks/qafila.apk 2>&1 | tail -1 | tee -a out/progress.txt
 
 hold() { adb shell input swipe "$1" "$2" "$1" "$2" "${3:-1500}"; sleep 2; }
 
 bghold() { adb shell input swipe "$1" "$2" "$1" "$2" "$3" & sleep "${4:-2}"; }
-snap() { sleep 0.5; adb exec-out screencap -p > "out/$1.png"; }
+snap() { sleep 0.5; timeout 20 adb exec-out screencap -p > "out/$1.png"; echo "$1 $(date +%T)" >> out/progress.txt; }
+T() { timeout 20 adb shell "$@"; }
 
-launch com.wahastudio.qafila 15
+T monkey -p com.wahastudio.qafila -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 15
 snap q-01
-tap 540 1700 3; snap q-02
-tap 540 1950 3; snap q-03
-tap 540 2150 3; snap q-04
+T input tap 540 1700; sleep 3; snap q-02
+T input tap 540 1950; sleep 3; snap q-03
+T input tap 540 2150; sleep 3; snap q-04
 sleep 3; snap q-05
-adb shell input tap 900 1400; sleep 0.4; snap q-06
-sleep 5; adb shell input tap 900 1400; sleep 0.3; snap q-07
+T input tap 900 1400; sleep 0.4; snap q-06
+sleep 5; T input tap 900 1400; sleep 0.3; snap q-07
 sleep 8; snap q-08
-sleep 10; snap q-09
-adb logcat -d | grep -i flutter | tail -30 > out/q-log.txt
+timeout 20 adb logcat -d | grep -i -E "flutter|qafila|crash|ANR" | tail -40 > out/q-log.txt
+echo done >> out/progress.txt
