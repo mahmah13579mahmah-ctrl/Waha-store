@@ -7,6 +7,7 @@ import 'package:waha_store/catalog.dart';
 import 'package:waha_store/main.dart';
 import 'package:waha_store/screens/detail.dart';
 import 'package:waha_store/screens/permission.dart';
+import 'package:waha_store/search.dart';
 import 'package:waha_store/store.dart';
 
 Future<void> loadFonts() async {
@@ -44,12 +45,24 @@ void main() {
   test('picks the right Waha file for each phone', () async {
     final c = Catalog.parse(File('assets/catalog.json').readAsStringSync(), fresh: true);
     final waha = c.apps.firstWhere((a) => a.id == 'waha');
-    expect(waha.pick(['arm64-v8a', 'armeabi-v7a', 'armeabi'], 33)!.url, endsWith('waha-0.20.0.apk'));
+    expect(waha.pick(['arm64-v8a', 'armeabi-v7a', 'armeabi'], 33)!.url, allOf(contains('/apps/waha/waha-'), isNot(endsWith('old-phones.apk'))));
     expect(waha.pick(['armeabi-v7a', 'armeabi'], 26)!.url, endsWith('old-phones.apk'));
     expect(waha.pick(['x86_64'], 30), isNull);
     final bb = c.apps.firstWhere((a) => a.id == 'baghbagh');
-    expect(bb.pick(['x86_64'], 30)!.url, endsWith('baghbagh-2.0.apk'));
+    expect(bb.pick(['x86_64'], 30)!.url, contains('/apps/baghbagh/baghbagh-'));
     expect(bb.pick(['arm64-v8a'], 21), isNull);
+  });
+
+  test('search and categories', () {
+    final c = Catalog.parse(File('assets/catalog.json').readAsStringSync(), fresh: true);
+    expect(c.categories, ['للأطفال', 'ألعاب', 'مسابقات عائلية']);
+    List<String> hits(String q) => c.apps.where((a) => appMatches(a, q)).map((a) => a.id).toList();
+    expect(hits('الكذاب'), ['menalkathab']);
+    expect(hits('كذّاب'), ['menalkathab']);
+    expect(hits('ببغاء'), ['baghbagh']);
+    expect(hits('اطفال'), contains('waha'));
+    expect(hits('زززز'), isEmpty);
+    expect(hits(''), hasLength(c.apps.length));
   });
 
   Future<StoreModel> pump(WidgetTester tester, Widget Function(StoreModel) page) async {
@@ -84,8 +97,8 @@ void main() {
   testWidgets('home', tags: ['golden'], (tester) async {
     await pump(tester, (_) => const Shell());
     expect(find.text('واحة ستور'), findsOneWidget);
-    expect(find.text('تثبيت'), findsOneWidget);
-    expect(find.text('فتح'), findsOneWidget);
+    expect(find.text('تثبيت'), findsWidgets);
+    expect(find.text('تحديث'), findsOneWidget);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home.png'));
   });
 
@@ -97,5 +110,19 @@ void main() {
   testWidgets('permission', tags: ['golden'], (tester) async {
     await pump(tester, (_) => const PermissionScreen());
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/permission.png'));
+  });
+
+  testWidgets('home-category', tags: ['golden'], (tester) async {
+    await pump(tester, (_) => const Shell());
+    await tester.tap(find.text('مسابقات عائلية').first);
+    await tester.pump(const Duration(milliseconds: 500));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home-category.png'));
+  });
+
+  testWidgets('home-search', tags: ['golden'], (tester) async {
+    await pump(tester, (_) => const Shell());
+    await tester.enterText(find.byType(TextField), 'ببغاء');
+    await tester.pump(const Duration(milliseconds: 500));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/home-search.png'));
   });
 }

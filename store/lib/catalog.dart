@@ -112,7 +112,10 @@ class Catalog {
 
   /// true إذا جاءت القائمة من الإنترنت الآن، false إذا كانت محفوظة من قبل.
   final bool fresh;
-  const Catalog(this.apps, this.store, this.fresh);
+
+  /// التصنيفات بالترتيب المكتوب في القائمة، ثم أي تصنيف جديد في التطبيقات.
+  final List<String> categories;
+  const Catalog(this.apps, this.store, this.fresh, [this.categories = const []]);
 
   static Catalog parse(String text, {required bool fresh}) {
     final j = jsonDecode(text) as Map<String, dynamic>;
@@ -124,7 +127,15 @@ class Catalog {
         // تطبيق مكتوب بشكل خاطئ في القائمة: نتخطاه ولا نوقف المتجر.
       }
     }
-    return Catalog(apps, StoreSelf.fromJson(j['store'] as Map<String, dynamic>?), fresh);
+    final used = {for (final a in apps) if (a.category.isNotEmpty) a.category};
+    final cats = <String>[
+      for (final c in (j['categories'] as List? ?? const []))
+        if (c is String && used.contains(c)) c,
+    ];
+    for (final a in apps) {
+      if (a.category.isNotEmpty && !cats.contains(a.category)) cats.add(a.category);
+    }
+    return Catalog(apps, StoreSelf.fromJson(j['store'] as Map<String, dynamic>?), fresh, cats);
   }
 
   /// يقرأ القائمة من GitHub، وإن لم يوجد إنترنت يستعمل آخر نسخة محفوظة،
