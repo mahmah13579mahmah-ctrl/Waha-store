@@ -1,0 +1,55 @@
+name: App screenshots
+
+# Runs apps on an Android emulator and takes screenshots for the store.
+# Only runs on the "shots" branch. Results go to the "shots-out" branch.
+on:
+  push:
+    branches: [shots]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Get APKs
+        run: |
+          mkdir -p /tmp/apks
+          git fetch -q origin main
+          git show origin/main:apps/menalkathab/menalkathab-1.0.0.apk > /tmp/apks/menalkathab.apk
+          git show origin/main:apps/baghbagh/baghbagh-2.1.apk > /tmp/apks/baghbagh.apk
+          ls -l /tmp/apks
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash tools/shots.sh
+
+      - name: Push screenshots
+        if: always()
+        run: |
+          git config user.name "waha-store-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/out && cp -r out/* /tmp/out/ 2>/dev/null || true
+          git checkout -B shots-out
+          git rm -rq --cached . >/dev/null
+          rm -rf out && mkdir out && cp -r /tmp/out/* out/ 2>/dev/null || true
+          git add out
+          git commit -m "Screenshots ${GITHUB_SHA::7}" || true
+          git push -f origin shots-out
