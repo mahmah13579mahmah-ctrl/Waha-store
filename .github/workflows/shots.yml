@@ -29,18 +29,12 @@ jobs:
           cp apks/alkalim.apk /tmp/apks/alkalim.apk
           ls -l /tmp/apks
 
-      - name: Run on emulator
-        timeout-minutes: 14
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 34
-          arch: x86_64
-          target: google_apis
-          ram-size: 4096M
-          profile: pixel_6
-          disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: bash tools/shots.sh
+      - name: Web screenshots
+        timeout-minutes: 10
+        run: |
+          pip install -q playwright
+          mkdir -p /tmp/kt && cd /tmp/kt && unzip -q /tmp/apks/alkalim.apk assets/www/index.html
+          cd $GITHUB_WORKSPACE && python3 tools/webshots.py /tmp/kt/assets/www/index.html out
 
       - name: Push screenshots
         if: always()
