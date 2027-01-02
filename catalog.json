@@ -8,13 +8,18 @@
     "size": 51360801,
     "sha256": "52c369aa5fdd87ebd6addc5bc66352f7c851d504f6b138cb7300e439bb779004"
   },
+  "categories": [
+    "للأطفال",
+    "ألعاب",
+    "مسابقات عائلية"
+  ],
   "apps": [
     {
       "id": "waha",
       "package": "com.natawarlajlak.family_app",
       "name": "واحة",
       "tagline": "عالم آمن لأطفالك",
-      "category": "للعائلة",
+      "category": "للأطفال",
       "description": "أفلام وحلقات وألعاب مع ثمانية وحوش لطيفة، وركن للوالدين يحدد وقت اللعب ووقت النوم برمز سري.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/waha.png",
       "screenshots": [
@@ -72,7 +77,7 @@
       "package": "com.wahastudio.menalkathab",
       "name": "من الكذّاب؟",
       "tagline": "لعبة جماعية على جوال واحد",
-      "category": "ألعاب",
+      "category": "مسابقات عائلية",
       "description": "لعبة للعائلة والأصدقاء من ٣ إلى ١٠ لاعبين. يمرّ الجوال على الجميع، وكل لاعب يرى الكلمة السرية إلا لاعبًا واحدًا هو الكذّاب. اسألوا بعضكم عن الكلمة دون أن تفضحوها، ثم صوّتوا لتكشفوه. تعمل دون إنترنت، ولا تجمع أي بيانات.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab.png",
       "screenshots": [],
