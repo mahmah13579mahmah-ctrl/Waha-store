@@ -66,6 +66,29 @@
           "sha256": "90f958a8763800260f3297ca58d18c822a4dcec8571e6248d72543be8733db97"
         }
       ]
+    },
+    {
+      "id": "menalkathab",
+      "package": "com.wahastudio.menalkathab",
+      "name": "من الكذّاب؟",
+      "tagline": "لعبة جماعية على جوال واحد",
+      "category": "ألعاب",
+      "description": "لعبة للعائلة والأصدقاء من ٣ إلى ١٠ لاعبين. يمرّ الجوال على الجميع، وكل لاعب يرى الكلمة السرية إلا لاعبًا واحدًا هو الكذّاب. اسألوا بعضكم عن الكلمة دون أن تفضحوها، ثم صوّتوا لتكشفوه. تعمل دون إنترنت، ولا تجمع أي بيانات.",
+      "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/menalkathab.png",
+      "screenshots": [],
+      "versionName": "1.0.0",
+      "apks": [
+        {
+          "abis": [
+            "arm64-v8a"
+          ],
+          "minSdk": 24,
+          "versionCode": 2001,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/menalkathab/menalkathab-1.0.0.apk",
+          "size": 22784047,
+          "sha256": "79cc9c8892a8bd646c56529ec2d4cd33c7a69910f7384a501397c6ef3ade07f9"
+        }
+      ]
     }
   ]
 }
