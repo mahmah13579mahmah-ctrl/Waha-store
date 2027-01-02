@@ -30,7 +30,7 @@ class MainActivity : FlutterActivity() {
                     "play" -> { play(call.argument<String>("url")!!); result.success(true) }
                     "pause" -> { player?.let { if (it.isPlaying) it.pause() }; result.success(true) }
                     "resume" -> { player?.start(); result.success(true) }
-                    "stop" -> { release(); result.success(true) }
+                    "stop" -> { releasePlayer(); result.success(true) }
                     "speed" -> {
                         speed = (call.argument<Double>("value") ?: 1.0).toFloat()
                         applySpeed()
@@ -53,7 +53,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun play(url: String) {
-        release()
+        releasePlayer()
         val my = ++token
         val mp = MediaPlayer()
         player = mp
@@ -85,17 +85,17 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun release() {
+    private fun releasePlayer() {
         token++
         player?.let {
             try { it.stop() } catch (_: Exception) {}
-            it.release()
+            it.releasePlayer()
         }
         player = null
     }
 
     override fun onDestroy() {
-        release()
+        releasePlayer()
         super.onDestroy()
     }
 }
