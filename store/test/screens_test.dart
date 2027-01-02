@@ -65,10 +65,15 @@ void main() {
     expect(hits(''), hasLength(c.apps.length));
   });
 
-  Future<StoreModel> pump(WidgetTester tester, Widget Function(StoreModel) page) async {
+  Future<StoreModel> pump(WidgetTester tester, Widget Function(StoreModel) page,
+      {Size size = const Size(390, 844), double textScale = 1}) async {
     await loadFonts();
-    tester.view.physicalSize = const Size(390 * 3, 844 * 3);
+    tester.view.physicalSize = size * 3;
     tester.view.devicePixelRatio = 3;
+    if (textScale != 1) {
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    }
     final model = StoreModel();
     await tester.runAsync(() async {
       model.device = null;
@@ -116,6 +121,14 @@ void main() {
   testWidgets('detail-qafila', tags: ['golden'], (tester) async {
     await pump(tester, (m) => DetailScreen(app: m.apps.firstWhere((a) => a.id == 'qafila')));
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/detail-qafila.png'));
+  });
+
+  testWidgets('permission-small-phone', tags: ['golden'], (tester) async {
+    // جوال صغير مع خط مكبّر: الزر يجب أن يبقى ظاهرًا.
+    await pump(tester, (_) => const PermissionScreen(), size: const Size(320, 560), textScale: 1.3);
+    expect(find.text('فتح الإعدادات').hitTestable(), findsOneWidget);
+    expect(find.text('ليس الآن').hitTestable(), findsOneWidget);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/permission-small.png'));
   });
 
   testWidgets('permission', tags: ['golden'], (tester) async {
