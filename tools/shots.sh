@@ -12,36 +12,36 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell settings put global sysui_demo_allowed 1
 demo enter; demo clock -e hhmm 1000; demo battery -e level 100 -e plugged false
 demo network -e wifi show -e level 4; demo network -e mobile hide; demo notifications -e visible false
-adb install -r /tmp/apks/menalkathab.apk 2>&1 | tail -1
-adb install -r /tmp/apks/baghbagh.apk 2>&1 | tail -1
-adb install -r /tmp/apks/waha.apk 2>&1 | tail -1
+adb install -r /tmp/apks/qafila.apk 2>&1 | tail -1
 
 hold() { adb shell input swipe "$1" "$2" "$1" "$2" "${3:-1500}"; sleep 2; }
 
 bghold() { adb shell input swipe "$1" "$2" "$1" "$2" "$3" & sleep "${4:-2}"; }
+findtap() { # tap the first UI node whose text or label matches $1
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
+  xy=$(python3 - "$1" <<'PY'
+import re,sys
+s=open('/tmp/ui.xml',encoding='utf-8').read()
+for m in re.finditer(r'<node [^>]*>',s):
+    n=m.group()
+    t=' '.join(re.findall(r'(?:text|content-desc)="([^"]*)"',n))
+    if t and re.search(sys.argv[1],t):
+        a,b,c,d=map(int,re.findall(r'\d+',re.search(r'bounds="([^"]+)"',n).group(1)))
+        print((a+c)//2,(b+d)//2); break
+PY
+)
+  [ -n "$xy" ] && { adb shell input tap $xy; sleep "${2:-3}"; }
+}
 
-launch com.wahastudio.menalkathab 12
-tap 540 1959 3
-for n in Sara Omar Lina Yousef; do tap 616 303 1; txt $n; tap 110 303 2; done
-adb shell input keyevent 111; sleep 1
-tap 540 2148 3
-tap 540 2148 3
-for k in 1 2 3 4; do
-  bghold 540 1450 5000 2.5; shot mk-r$k; sleep 4
-  tap 540 2060 3
-done
-shot mk-20
-tap 540 2148 3
-shot mk-21
-adb shell am force-stop com.wahastudio.menalkathab
-
-launch app.baghbagh.game 22
-shot bb-20
-tap 840 2256 4
-shot bb-21
-adb shell input keyevent 4; sleep 3
-tap 780 1290 12
-shot bb-22
-bghold 900 1900 4000 2; shot bb-23; sleep 3
-bghold 200 1900 4000 2; shot bb-24; sleep 3
-adb logcat -d | grep -i -E "flutter|godot|unity" | tail -40 > out/bb-log.txt
+launch com.wahastudio.qafila 15
+shot q-01
+findtap 'ابدأ|انطلق|العب|رحلة|ابدأ الرحلة' 4
+shot q-02
+findtap 'ابدأ|انطلق|العب|تحرّك|هيا' 4
+shot q-03
+sleep 3; shot q-04
+adb shell input tap 900 1500; sleep 0.5; shot q-05
+sleep 4; adb shell input tap 900 1500; sleep 0.3; shot q-06
+sleep 6; shot q-07
+sleep 8; shot q-08
+adb logcat -d | grep -i flutter | tail -30 > out/q-log.txt
