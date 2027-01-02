@@ -89,7 +89,7 @@ class MainActivity : FlutterActivity() {
         token++
         player?.let {
             try { it.stop() } catch (_: Exception) {}
-            it.releasePlayer()
+            it.release()
         }
         player = null
     }
