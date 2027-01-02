@@ -32,3 +32,4 @@ sleep 5; T input tap 900 1400; sleep 0.3; snap q-07
 sleep 8; snap q-08
 timeout 20 adb logcat -d | grep -i -E "flutter|qafila|crash|ANR" | tail -40 > out/q-log.txt
 echo done >> out/progress.txt
+# run 1798903882
