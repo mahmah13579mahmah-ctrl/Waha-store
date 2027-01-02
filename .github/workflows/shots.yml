@@ -28,6 +28,7 @@ jobs:
           git fetch -q origin main
           git show origin/main:apps/menalkathab/menalkathab-1.0.0.apk > /tmp/apks/menalkathab.apk
           git show origin/main:apps/baghbagh/baghbagh-2.1.apk > /tmp/apks/baghbagh.apk
+          git show origin/main:apps/waha/waha-0.21.0.apk > /tmp/apks/waha.apk
           ls -l /tmp/apks
 
       - name: Run on emulator
