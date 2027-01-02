@@ -11,7 +11,8 @@
   "categories": [
     "للأطفال",
     "ألعاب",
-    "مسابقات عائلية"
+    "مسابقات عائلية",
+    "إسلامية"
   ],
   "apps": [
     {
@@ -133,6 +134,33 @@
           "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/qafila/qafila-1.2.0.apk",
           "size": 28362399,
           "sha256": "5f448c4d436aa8e38980b316a23cdcb8f7d9bcf94e84bc7c1cf2e9ba0f48d2bb"
+        }
+      ]
+    },
+    {
+      "id": "alkalim",
+      "package": "com.atharaot.alkalim",
+      "name": "الكلم الطيب",
+      "tagline": "القرآن والحديث والأذكار في مكان واحد",
+      "category": "إسلامية",
+      "description": "مصحف كامل مع تلاوات لقرّاء كثيرين، وأحاديث بمصدرها ودرجتها، وأذكار الصباح والمساء وبعد الصلاة. فيه أحكام التجويد وتعلّم الحروف، واختبارات في حفظ القرآن، ومواقيت الصلاة مع الأذان واتجاه القبلة. يعمل بست لغات، ويحتاج إلى الإنترنت في أغلب أقسامه.",
+      "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim.png",
+      "screenshots": [
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim-1.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim-2.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim-3.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim-4.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/alkalim-5.jpg"
+      ],
+      "versionName": "4.3",
+      "apks": [
+        {
+          "abis": [],
+          "minSdk": 24,
+          "versionCode": 34,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/alkalim/alkalim-4.3.apk",
+          "size": 2242502,
+          "sha256": "9431f3a3cd5f8597ad7bbb40e26ab94b6731aa044ba71de5e01234334007639a"
         }
       ]
     }

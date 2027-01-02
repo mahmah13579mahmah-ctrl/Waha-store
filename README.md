@@ -8,3 +8,4 @@
 | بغبغ | 2.1 | [تحميل](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.1.apk) |
 | من الكذّاب؟ | 1.0.0 | [تحميل](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/menalkathab/menalkathab-1.0.0.apk) |
 | قافلة الصحراء | 1.2.0 | [تحميل](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/qafila/qafila-1.2.0.apk) |
+| الكلم الطيب | 4.3 | [تحميل](https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/alkalim/alkalim-4.3.apk) |
