@@ -64,7 +64,7 @@ class UpdatesTab extends StatelessWidget {
                 ],
               ),
             ),
-          for (final a in ups) ...[AppCard(a), const SizedBox(height: 14)],
+          for (final a in ups) ...[AppCard(a, hero: false), const SizedBox(height: 14)],
         ],
       ),
     );
