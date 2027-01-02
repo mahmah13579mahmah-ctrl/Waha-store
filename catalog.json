@@ -55,15 +55,15 @@
       "description": "ببغاء من كرتون يكرّر كل ما تفعله. حرّر أصدقاءه من أقفاص المقص.",
       "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/baghbagh.png",
       "screenshots": [],
-      "versionName": "2.0",
+      "versionName": "2.1",
       "apks": [
         {
           "abis": [],
           "minSdk": 24,
-          "versionCode": 2,
-          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.0.apk",
-          "size": 10479429,
-          "sha256": "90f958a8763800260f3297ca58d18c822a4dcec8571e6248d72543be8733db97"
+          "versionCode": 3,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/baghbagh/baghbagh-2.1.apk",
+          "size": 17119045,
+          "sha256": "cd4a9cf7d77120c2e2db09d3266e294772b35469fa4b754e82d38895483e9b27"
         }
       ]
     },
