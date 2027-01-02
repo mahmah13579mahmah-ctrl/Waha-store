@@ -18,10 +18,13 @@ timeout 240 adb install -r /tmp/apks/qafila.apk 2>&1 | tail -1 | tee -a out/prog
 hold() { adb shell input swipe "$1" "$2" "$1" "$2" "${3:-1500}"; sleep 2; }
 
 bghold() { adb shell input swipe "$1" "$2" "$1" "$2" "$3" & sleep "${4:-2}"; }
-snap() { sleep 0.5; timeout 20 adb exec-out screencap -p > "out/$1.png"; echo "$1 $(date +%T)" >> out/progress.txt; }
+snap() { sleep 0.5; timeout 20 adb exec-out screencap -p > "out/$1.png"; echo "$1 $(date +%T) $(stat -c %s out/$1.png) $(adb get-state 2>&1)" >> out/progress.txt; }
 T() { timeout 20 adb shell "$@"; }
 
-T monkey -p com.wahastudio.qafila -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 15
+snap before
+T monkey -p com.wahastudio.qafila -c android.intent.category.LAUNCHER 1 >/dev/null; sleep 4
+snap q-00
+sleep 11
 snap q-01
 T input tap 540 1700; sleep 3; snap q-02
 T input tap 540 1950; sleep 3; snap q-03
