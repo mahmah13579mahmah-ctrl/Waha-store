@@ -105,6 +105,36 @@
           "sha256": "79cc9c8892a8bd646c56529ec2d4cd33c7a69910f7384a501397c6ef3ade07f9"
         }
       ]
+    },
+    {
+      "id": "qafila",
+      "package": "com.wahastudio.qafila",
+      "name": "قافلة الصحراء",
+      "tagline": "رحلة بين مدن العالم الإسلامي",
+      "category": "ألعاب",
+      "description": "قُد قافلة الجمال من العُلا وتبوك إلى البتراء والقدس والقاهرة وإسطنبول. اقفز فوق العقبات وانحنِ تحتها، واجمع الذهب والتمر. في كل محطة تعرف قصة المدينة وتاريخها، وتجيب عن سؤال يمنحك ذهبًا أكثر. لكل دولة طريقها وعقباتها وموسيقاها. تعمل دون إنترنت.",
+      "icon": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila.png",
+      "screenshots": [],
+      "screenshotsWide": [
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila-1.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila-2.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila-3.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila-4.jpg",
+        "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/media/qafila-5.jpg"
+      ],
+      "versionName": "1.2.0",
+      "apks": [
+        {
+          "abis": [
+            "arm64-v8a"
+          ],
+          "minSdk": 24,
+          "versionCode": 2003,
+          "url": "https://github.com/mahmah13579mahmah-ctrl/Waha-store/raw/main/apps/qafila/qafila-1.2.0.apk",
+          "size": 28362399,
+          "sha256": "5f448c4d436aa8e38980b316a23cdcb8f7d9bcf94e84bc7c1cf2e9ba0f48d2bb"
+        }
+      ]
     }
   ]
 }

@@ -103,34 +103,45 @@ class DetailScreen extends StatelessWidget {
                   ],
                   const SizedBox(height: 12),
                   _ShareRow(app),
-                  if (app.screenshots.isNotEmpty) ...[
+                  if (app.screenshots.isNotEmpty || app.screenshotsWide.isNotEmpty) ...[
                     const SizedBox(height: 22),
                     const Text('صور من التطبيق', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 10),
-                    SizedBox(
-                      height: 340,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: app.screenshots.length,
-                        separatorBuilder: (_, _) => const SizedBox(width: 12),
-                        itemBuilder: (context, i) => GestureDetector(
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(builder: (_) => _Gallery(app.screenshots, i)),
-                          ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: B.line),
-                              boxShadow: const [BoxShadow(color: Color(0x1A0B5F6B), blurRadius: 10, offset: Offset(0, 4))],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(19),
-                              child: NetImg(app.screenshots[i], width: 156, height: 338),
-                            ),
-                          ),
+                    Builder(builder: (context) {
+                      final shots = [...app.screenshots, ...app.screenshotsWide];
+                      final tall = app.screenshots.length;
+                      return SizedBox(
+                        height: tall > 0 ? 340 : 200,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: shots.length,
+                          separatorBuilder: (_, _) => const SizedBox(width: 12),
+                          itemBuilder: (context, i) {
+                            final wide = i >= tall;
+                            return Center(
+                              child: GestureDetector(
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute(builder: (_) => _Gallery(shots, i)),
+                                ),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(color: B.line),
+                                    boxShadow: const [BoxShadow(color: Color(0x1A0B5F6B), blurRadius: 10, offset: Offset(0, 4))],
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(19),
+                                    child: wide
+                                        ? NetImg(shots[i], width: 296, height: 195)
+                                        : NetImg(shots[i], width: 156, height: 338),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
-                      ),
-                    ),
+                      );
+                    }),
                   ],
                   if (app.description.isNotEmpty) ...[
                     const SizedBox(height: 22),

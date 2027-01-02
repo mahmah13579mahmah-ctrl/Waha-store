@@ -113,6 +113,11 @@ void main() {
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/detail-menalkathab.png'));
   });
 
+  testWidgets('detail-qafila', tags: ['golden'], (tester) async {
+    await pump(tester, (m) => DetailScreen(app: m.apps.firstWhere((a) => a.id == 'qafila')));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/detail-qafila.png'));
+  });
+
   testWidgets('permission', tags: ['golden'], (tester) async {
     await pump(tester, (_) => const PermissionScreen());
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/permission.png'));

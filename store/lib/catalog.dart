@@ -41,6 +41,8 @@ class AppEntry {
   final String description;
   final String icon;
   final List<String> screenshots;
+  /// صور عرضية (الجوال بالعرض)، تُعرض بعد الصور الطولية.
+  final List<String> screenshotsWide;
   final String versionName;
   final List<ApkFile> apks;
   final bool comingSoon;
@@ -57,6 +59,7 @@ class AppEntry {
     required this.description,
     required this.icon,
     required this.screenshots,
+    this.screenshotsWide = const [],
     required this.versionName,
     required this.apks,
     required this.comingSoon,
@@ -74,6 +77,7 @@ class AppEntry {
     description: j['description'] as String? ?? '',
     icon: j['icon'] as String? ?? '',
     screenshots: List<String>.from(j['screenshots'] as List? ?? const []),
+    screenshotsWide: List<String>.from(j['screenshotsWide'] as List? ?? const []),
     versionName: j['versionName'] as String? ?? '',
     apks: [for (final a in (j['apks'] as List? ?? const [])) ApkFile.fromJson(Map<String, dynamic>.from(a as Map))],
     comingSoon: j['comingSoon'] as bool? ?? false,
